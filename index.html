@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ВІВР — Тренажер до тесту</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #182032;
+      --text-muted: #5f6c85;
+      --border: #dfe6f2;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --green: #16a34a;
+      --green-bg: #ecfdf3;
+      --green-border: #86efac;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --opt-0: #e11d48;
+      --opt-1: #2563eb;
+      --opt-2: #d97706;
+      --opt-3: #059669;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1420;
+      --surface: #182032;
+      --surface-2: #222d45;
+      --text: #eef2ff;
+      --text-muted: #9aa7c2;
+      --border: #2a3754;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.45);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.45);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      height: 38px;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-val.green { color: var(--green); }
+    .stat-val.red { color: var(--red); }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Mode buttons */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 18px 0 10px 4px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.1s, background 0.15s;
+    }
+
+    .mode-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .mode-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .mode-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .mode-btn.primary-mode {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .mode-btn.primary-mode .mode-sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .mode-btn.primary-mode .mode-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .mode-title {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .mode-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mode-badge {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mode-badge.danger {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    /* Settings row */
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 2px;
+      font-size: 14px;
+    }
+
+    .settings-row + .settings-row {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    .danger-link {
+      background: none;
+      border: none;
+      color: var(--red);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    /* Quiz View */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .pill.hot {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-shape {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .shape-0 { background: var(--opt-0); }
+    .shape-1 { background: var(--opt-1); }
+    .shape-2 { background: var(--opt-2); }
+    .shape-3 { background: var(--opt-3); }
+
+    .option-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    .opt-mark {
+      margin-left: auto;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .explanation-box.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .explanation-box.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .exp-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .exp-src {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .next-bar {
+      position: sticky;
+      bottom: 12px;
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      height: 50px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Reference / Search View */
+    .search-input {
+      width: 100%;
+      height: 46px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ref-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .ref-q {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .ref-ans {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+
+    .ref-exp {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Summary View */
+    .summary-score {
+      text-align: center;
+      padding: 16px 0;
+    }
+
+    .summary-big {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .summary-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">ВІ</div>
+        <div>
+          <h1>ВІВР Тренажер</h1>
+          <p>119 унікальних питань до тесту</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Змінити тему">🌙</button>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="viewHome">
+      <div class="card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statDone">0 / 119</div>
+            <div class="stat-label">Пройдено</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val green" id="statCorrect">0</div>
+            <div class="stat-label">Правильно</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val red" id="statWrong">0</div>
+            <div class="stat-label">Помилки</div>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgress" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="section-title">Режими навчання</div>
+      <div class="mode-list">
+        <button class="mode-btn primary-mode" id="btnAllUnseen">
+          <div>
+            <div class="mode-title" id="allUnseenTitle">Пройти всі питання</div>
+            <div class="mode-sub" id="allUnseenSub">По черзі, з поясненнями після кожної відповіді</div>
+          </div>
+          <span class="mode-badge" id="badgeUnseen">119</span>
+        </button>
+
+        <button class="mode-btn" id="btnAllOrder">
+          <div>
+            <div class="mode-title">Усі 119 питань з початку</div>
+            <div class="mode-sub">Повний прохід по всій базі (по порядку або впереміш)</div>
+          </div>
+          <span class="mode-badge">119</span>
+        </button>
+
+        <button class="mode-btn" id="btnRandom20">
+          <div>
+            <div class="mode-title">Швидкий тест (20 питань)</div>
+            <div class="mode-sub">Випадкова вибірка, як на реальному кахуті</div>
+          </div>
+          <span class="mode-badge">20</span>
+        </button>
+
+        <button class="mode-btn" id="btnMistakes">
+          <div>
+            <div class="mode-title">Робота над помилками</div>
+            <div class="mode-sub">Лише ті питання, де ти помилився</div>
+          </div>
+          <span class="mode-badge danger" id="badgeMistakes">0</span>
+        </button>
+
+        <button class="mode-btn" id="btnFrequent">
+          <div>
+            <div class="mode-title">Найчастіші питання</div>
+            <div class="mode-sub">Траплялися на кількох різних тестах (2+ рази)</div>
+          </div>
+          <span class="mode-badge" id="badgeFrequent">0</span>
+        </button>
+
+        <button class="mode-btn" id="btnReference">
+          <div>
+            <div class="mode-title">Довідник і пошук</div>
+            <div class="mode-sub">Швидко переглянути всі питання та відповіді</div>
+          </div>
+          <span class="mode-badge">🔍</span>
+        </button>
+      </div>
+
+      <div class="section-title">Налаштування</div>
+      <div class="card">
+        <div class="settings-row">
+          <span>Перемішувати варіанти відповідей</span>
+          <label class="switch">
+            <input type="checkbox" id="optShuffleAnswers" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <span>Перемішувати порядок питань</span>
+          <label class="switch">
+            <input type="checkbox" id="optShuffleQuestions" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="settings-row">
+          <span style="color: var(--text-muted); font-size: 13px;">Прогрес зберігається автоматично в браузері</span>
+          <button class="danger-link" id="btnResetProgress">Скинути прогрес</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-header">
+        <button class="icon-btn" id="btnQuizBack">← Назад</button>
+        <div class="quiz-counter" id="quizCounter">1 / 119</div>
+      </div>
+      <div class="progress-track" style="margin-bottom: 14px;">
+        <div class="progress-fill" id="quizProgress" style="width: 0%"></div>
+      </div>
+
+      <div class="card">
+        <div class="quiz-meta" id="quizMeta"></div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-list" id="optionsList"></div>
+        <div class="explanation-box hidden" id="explanationBox">
+          <div class="exp-title">
+            <span id="expStatus"></span>
+            <span class="exp-src" id="expSource"></span>
+          </div>
+          <div id="expText"></div>
+        </div>
+      </div>
+
+      <div class="next-bar hidden" id="nextBar">
+        <button class="btn-primary" id="btnNext">Далі →</button>
+      </div>
+    </section>
+
+    <!-- SUMMARY VIEW -->
+    <section id="viewSummary" class="hidden">
+      <div class="card summary-score">
+        <div class="summary-big" id="sumPercent">0%</div>
+        <div class="summary-sub" id="sumDetails"></div>
+      </div>
+      <div class="mode-list">
+        <button class="btn-primary hidden" id="btnRetrySessionMistakes">Повторити помилки цієї сесії</button>
+        <button class="btn-secondary" style="width: 100%;" id="btnSummaryHome">На головну</button>
+      </div>
+    </section>
+
+    <!-- REFERENCE VIEW -->
+    <section id="viewReference" class="hidden">
+      <div class="quiz-header">
+        <button class="icon-btn" id="btnRefBack">← Назад</button>
+        <div class="quiz-counter" id="refCount">119 питань</div>
+      </div>
+      <input type="search" class="search-input" id="refSearch" placeholder="Пошук по тексту питання або відповіді..." />
+      <div class="filter-chips" id="refFilters">
+        <button class="chip active" data-filter="all">Усі</button>
+        <button class="chip" data-filter="wrong">Мої помилки</button>
+        <button class="chip" data-filter="frequent">Часті (2+)</button>
+        <button class="chip" data-filter="true_false">Так / Ні</button>
+        <button class="chip" data-filter="multiple_choice">4 варіанти</button>
+      </div>
+      <div id="refList"></div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "question": "Ізотоп калію-40 - це штучне джерело іонізуючого випромінювання", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "Калій-40 (⁴⁰K) є природним радіоактивним ізотопом, який існує на Землі з часу її утворення незалежно від людської діяльності. Тому він належить до природних, а не штучних джерел іонізуючого випромінювання.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_10.png"]}, {"id": 2, "question": "До іонізуючого випромінювання не відноситься рентгенівське характеристичне випромінювання", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Згідно з методичкою, до іонізуючого випромінювання, крім ядерного, належить також рентгенівське випромінювання різних видів (як гальмівне, так і характеристичне). Тому твердження, що воно не відноситься до іонізуючого, є хибним.", "page": "7", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_11.png"]}, {"id": 3, "question": "Період напіврозпаду і стала розпаду пов’язані", "type": "multiple_choice", "options": ["коренева залежність", "прямопропорційно", "обернено пропорційно", "логарифмічний зв\"язок"], "correct_index": 2, "correct_answer": "обернено пропорційно", "answer_source": "metodychka", "explanation": "Період напіврозпаду T₁/₂ та стала розпаду λ пов'язані формулою T₁/₂ = ln(2) / λ, тобто вони обернено пропорційні.", "page": "15", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_12.png", "photo_27_2026-12-01_17-00-59.jpg"]}, {"id": 4, "question": "сума мас нуклонів ядра менша маси ядра", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Маса ядра визначається як M_Я·c² = N·m_n·c² + Z·m_p·c² − E_зв, де E_зв > 0 — енергія зв'язку. Отже, маса ядра менша за суму мас його нуклонів, а сума мас нуклонів, навпаки, більша за масу ядра.", "page": "17", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_13.png"]}, {"id": 5, "question": "маса протона з точністю до четвертого знаку дорівнює", "type": "multiple_choice", "options": ["938,3 кеВ", "939,6 кеВ", "938,3 МеВ", "931,5 МеВ"], "correct_index": 2, "correct_answer": "938,3 МеВ", "answer_source": "photo", "explanation": "Маса спокою протона в енергетичних одиницях становить приблизно 938,272 МеВ, що з точністю до четвертої значущої цифри дорівнює 938,3 МеВ.", "page": "", "confidence": "high", "occurrences": 3, "sources": ["Screenshot_14.png", "Screenshot_43.png", "photo_46_2026-12-01_17-00-59.jpg"]}, {"id": 6, "question": "маса протона більша маси нейтрона", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "Маса протона (≈938,3 МеВ) менша за масу нейтрона (≈939,6 МеВ) приблизно на 1,3 МеВ. Тому твердження, що маса протона більша, є хибним.", "page": "", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_15.png", "photo_44_2026-12-01_17-00-59.jpg"]}, {"id": 7, "question": "На скільки маса атома водню відрізняється від суми маси протона і електрона ?", "type": "multiple_choice", "options": ["маса атома менша на 1%", "маса атома більша на 1%", "маса атома більша на 1.4·10^-6 %.", "маса атома менша на 1.4·10^-6 %."], "correct_index": 3, "correct_answer": "маса атома менша на 1.4·10^-6 %.", "answer_source": "photo", "explanation": "Через наявність енергії зв'язку електрона з протоном маса атома водню менша за суму мас протона та електрона на 1.4·10⁻⁶ %.", "page": "17", "confidence": "high", "occurrences": 3, "sources": ["Screenshot_16.png", "Screenshot_40.png", "photo_43_2026-12-01_17-00-59.jpg"]}, {"id": 8, "question": "Бета розпад - це розпад бета частинки", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Бета-розпад — це радіоактивний розпад нестабільного ядра (перетворення всередині ядра нейтрона на протон або протона на нейтрон із вильотом бета-частинки та нейтрино/антинейтрино, або електронне захоплення), а не розпад самої бета-частинки.", "page": "19", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_17.png"]}, {"id": 9, "question": "Ізомерний перехід - це розпад ядра з вильотом гама-кванта та нейтрона", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Ізомерний перехід — це перехід ядра зі збудженого ізомерного стану в нижчий стан шляхом випромінювання γ-кванта без зміни складу ядра (вильоту нейтрона при цьому не відбувається).", "page": "14", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_18.png", "photo_24_2026-12-01_16-59-43.jpg"]}, {"id": 10, "question": "Бета спектр має дискретний характер", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "При бета-розпаді енергія Q реакції перерозподіляється між двома частинками, що вилітають (бета-частинкою та нейтрино/антинейтрино), тому енергетичний спектр бета-частинок є неперервним, а не дискретним.", "page": "19", "confidence": "high", "occurrences": 3, "sources": ["Screenshot_19.png", "photo_23_2026-12-01_16-59-43.jpg", "photo_41_2026-12-01_17-00-59.jpg"]}, {"id": 11, "question": "Що вилітає з ядра при бета плюс розпаді?", "type": "multiple_choice", "options": ["нейтрино та позитрон", "антинейтрино та електрон", "нейтрино та електрон", "нейтрино та протон"], "correct_index": 0, "correct_answer": "нейтрино та позитрон", "answer_source": "photo", "explanation": "При β⁺-розпаді протон у ядрі перетворюється на нейтрон із вильотом позитрона (e⁺) та електронного нейтрино (ν).", "page": "19", "confidence": "high", "occurrences": 4, "sources": ["Screenshot_20.png", "Screenshot_41.png", "photo_22_2026-12-01_16-59-43.jpg", "photo_30_2026-12-01_17-00-59.jpg"]}, {"id": 12, "question": "Що таке період напіврозпаду?", "type": "multiple_choice", "options": ["залежність кількості ядер, що не розпалися після часу t", "час за який розпадеться половина ядер", "це стала розпаду", "час життя ядра"], "correct_index": 1, "correct_answer": "час за який розпадеться половина ядер", "answer_source": "metodychka", "explanation": "За визначенням, період напіврозпаду T₁/₂ — це проміжок часу, за який розпадається половина початкової кількості радіоактивних ядер (N/N₀ = 1/2).", "page": "15", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_21.png", "photo_50_2026-12-01_17-00-59.jpg"]}, {"id": 13, "question": "З чого складається ядро атома?", "type": "multiple_choice", "options": ["протонів та електронів", "нейтронів та позитронів", "протонів та нейтронів", "з протонів, нейтронів та електронів"], "correct_index": 2, "correct_answer": "протонів та нейтронів", "answer_source": "metodychka", "explanation": "Згідно з методичкою, ядро атома складається із нуклонів, тобто протонів і нейтронів (електрони знаходяться на оболонках навколо ядра).", "page": "10", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_22.png"]}, {"id": 14, "question": "Межа енергій, яка розділяє ядерну фізику і фізику елементарних частинок?", "type": "multiple_choice", "options": ["Сотні ГеВ", "енергія утворення каона", "100 кеВ", "Енергія утворення піона"], "correct_index": 3, "correct_answer": "Енергія утворення піона", "answer_source": "metodychka", "explanation": "Область фізики високих енергій (елементарних частинок) починається для енергій частинок, більших за кількасот МеВ, що приблизно відповідає порогу (енергії) утворення піона.", "page": "5", "confidence": "high", "occurrences": 3, "sources": ["Screenshot_23.png", "photo_21_2026-12-01_16-59-43.jpg", "photo_48_2026-12-01_17-00-59.jpg"]}, {"id": 15, "question": "маса електрона в енергетичних одиницях", "type": "multiple_choice", "options": ["511 МеВ", "511 кеВ", "0,511 кеВ", "512 кеВ"], "correct_index": 1, "correct_answer": "511 кеВ", "answer_source": "metodychka", "explanation": "Маса електрона в енергетичних одиницях становить приблизно 0,511 МеВ, що дорівнює 511 кеВ (оскільки 1 МеВ = 1000 кеВ).", "page": "10", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_24.png", "photo_47_2026-12-01_17-00-59.jpg"]}, {"id": 16, "question": "Що таке α-розпад?", "type": "multiple_choice", "options": ["розпад важкого ядра з вильотом альфа частинки", "розпад альфа частинки на тритон та протон", "розпад альфа частинки на два дейтрона", "розпад легкого ядра з вильотом альфа частинки"], "correct_index": 0, "correct_answer": "розпад важкого ядра з вильотом альфа частинки", "answer_source": "photo", "explanation": "α-розпад — це спонтанний розпад важкого нестабільного ядра з вильотом α-частинки (ядра атома гелію-4), внаслідок чого заряд ядра зменшується на 2, а масове число на 4.", "page": "11", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_25.png", "Screenshot_41.png"]}, {"id": 17, "question": "К-захоплення це -", "type": "multiple_choice", "options": ["ядро захоплює найближчий каон", "ядро калію захоплює електрони свого атому", "ядро захоплює найближчий до ядра електрон", "К захоплюється L"], "correct_index": 2, "correct_answer": "ядро захоплює найближчий до ядра електрон", "answer_source": "metodychka", "explanation": "При К-захопленні (електронному захопленні) ядро захоплює електрон із найближчої до ядра атомної оболонки — К-оболонки, внаслідок чого протон перетворюється на нейтрон із випромінюванням нейтрино.", "page": "20", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_26.png"]}, {"id": 18, "question": "Основна складова первинного космічного випромінювання - високоенергетичні позитрони", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Твердження хибне: основною складовою первинного космічного випромінювання є високоенергетичні протони (90–95 %) та α-частинки (4–7 %), а не позитрони.", "page": "25", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_27.png", "photo_19_2026-12-01_16-59-43.jpg"]}, {"id": 19, "question": "термін «bremsstrahlung X-rays» означає характеристичне рентгенівське випромінювання", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Твердження хибне: термін «bremsstrahlung X-rays» означає гальмівне рентгенівське випромінювання, тоді як характеристичне рентгенівське випромінювання називається «characteristic X-rays».", "page": "6", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_28.png"]}, {"id": 20, "question": "З чого в основному складається первинне космічне випромінювання?", "type": "multiple_choice", "options": ["мюонів та альфа-частинок", "протонів та альфа-частинок", "протонів та нейтронів", "позитронів та альфа-частинок"], "correct_index": 1, "correct_answer": "протонів та альфа-частинок", "answer_source": "metodychka", "explanation": "Первинне космічне випромінювання на 90–95 % складається з високоенергетичних протонів та на 4–7 % з α-частинок (ядер гелію).", "page": "25", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_29.png"]}, {"id": 21, "question": "Нейтрони - це непрямо іонізуючого випромінювання", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "Нейтрони не мають електричного заряду і не іонізують атоми безпосередньо, а передають енергію вторинним зарядженим частинкам (ядрам віддачі, протонам, α-частинкам), які вже іонізують речовину, тому вони є непрямо іонізуючим випромінюванням.", "page": "8", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_30.png"]}, {"id": 22, "question": "SHEANT4 - це Монте-Карло код розрахунку взаємодії іонізуючого випромінювання з речовиною", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Твердження хибне: відомий програмний пакет на основі методу Монте-Карло для моделювання взаємодії іонізуючого випромінювання з речовиною називається GEANT4, а не SHEANT4.", "page": "9", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_31.png"]}, {"id": 23, "question": "Які приблизно розміри атома (порядок величини)?", "type": "multiple_choice", "options": ["10 ангстрем", "10^-8 м", "10 фермі", "10^-10 м"], "correct_index": 3, "correct_answer": "10^-10 м", "answer_source": "physics_knowledge", "explanation": "Характерний розмір атома має порядок 1 ангстрема (1 Å = 10^-10 м = 10^-8 см).", "page": "", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_32.png", "Screenshot_33.png"]}, {"id": 24, "question": "Яка приблизна величина питомої енергії зв’язку для більшості ядер?", "type": "multiple_choice", "options": ["8 ГеВ", "8 кеВ", "8 МеВ", "8 еВ"], "correct_index": 2, "correct_answer": "8 МеВ", "answer_source": "metodychka", "explanation": "Згідно з методичкою, питома енергія зв’язку (енергія зв’язку на один нуклон) для більшості ядер становить близько 8 МеВ.", "page": "17", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_34.png"]}, {"id": 25, "question": "Приблизно пробіг α-частинок в повітрі кілька метрів", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Пробіг α-частинок природних ізотопів (4–10 МеВ) у повітрі становить кілька сантиметрів (приблизно 2,5–10,6 см), а не кілька метрів.", "page": "110", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_35.png"]}, {"id": 26, "question": "Приблизно пробіг α-частинок в твердій речовині мікрометри та десятки мікрометрів", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "У твердій речовині α-частинки швидко гальмуються, і їхній пробіг становить одиниці та десятки мікрометрів (наприклад, 16–69 мкм в алюмінії для енергій 4–10 МеВ).", "page": "19", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_36.png"]}, {"id": 27, "question": "Склад космічного випромінювання - 92% альфа-частинок та 5% протонів", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Навпаки: космічне випромінювання на 90–95 % складається з високоенергетичних протонів і лише на 4–7 % — з α-частинок.", "page": "25", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_37.png", "photo_49_2026-12-01_17-00-59.jpg"]}, {"id": 28, "question": "вік археологічних знахідок визначають за допомогою ізотопу:", "type": "multiple_choice", "options": ["C-13", "C-14", "N-14", "C-12"], "correct_index": 1, "correct_answer": "C-14", "answer_source": "metodychka", "explanation": "Для радіовуглецевого датування археологічних знахідок використовують радіоактивний ізотоп вуглець-14 (C-14) з періодом напіврозпаду 5730 років.", "page": "25", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_38.png"]}, {"id": 29, "question": "Які частинки всі відносяться до прямо іонізуючого випромінювання", "type": "multiple_choice", "options": ["гама-кванти, нейтрони", "протони, альфа-частинки, йони", "протони, нейтрони", "протони, гамма-кванти, йони"], "correct_index": 1, "correct_answer": "протони, альфа-частинки, йони", "answer_source": "photo", "explanation": "До прямо іонізуючого випромінювання належать електрично заряджені частинки (протони, α-частинки, йони), які безпосередньо іонізують атоми речовини завдяки кулонівській взаємодії; γ-кванти та нейтрони є непрямо іонізуючими.", "page": "7", "confidence": "high", "occurrences": 4, "sources": ["Screenshot_39.png", "Screenshot_9.png", "photo_27_2026-12-01_16-59-43.jpg", "photo_53_2026-12-01_17-00-59.jpg"]}, {"id": 30, "question": "Видно, що пробіг в повітрі α-частинок чисельно в сантиметрах приблизно дорівнює їх енергії МеВ", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "photo", "explanation": "Як видно з таблиці пробігів α-частинок для енергій 4–10 МеВ, їхній пробіг у повітрі в сантиметрах (2,5–10,6 см) чисельно приблизно дорівнює їхній енергії в МеВ.", "page": "110", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_39.png", "photo_51_2026-12-01_17-00-59.jpg"]}, {"id": 31, "question": "Яка кількість електронів на грам речовини для різних матеріалів?", "type": "multiple_choice", "options": ["3 · 10^23", "1,6 · 10^19", "1 Кюрі", "6,022 · 10^23"], "correct_index": 0, "correct_answer": "3 · 10^23", "answer_source": "photo", "explanation": "Кількість електронів на грам речовини дорівнює N_e = N_A · (Z/A); оскільки для більшості елементів (крім водню) Z/A ≈ 0,5, то N_e ≈ 6,022 · 10^23 · 0,5 ≈ 3 · 10^23 г⁻¹.", "page": "90", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_39.png", "photo_35_2026-12-01_17-00-59.jpg"]}, {"id": 32, "question": "Що таке радіаційна довжина матеріалу поглинача?", "type": "multiple_choice", "options": ["коли інтенсивність потоку електронів зменшиться в е разів", "шар речовини, при проходженні якого енергія електронів зменшиться в 2 рази", "коли кількість електронів зменшиться в 10 раз", "шар речовини, при проходженні якого енергія електронів зменшиться в е разів"], "correct_index": 3, "correct_answer": "шар речовини, при проходженні якого енергія електронів зменшиться в е разів", "answer_source": "photo", "explanation": "Радіаційна довжина — це товщина шару речовини, при проходженні якого енергія релятивістських електронів зменшується в e разів внаслідок радіаційних втрат (гальмівного випромінювання).", "page": "", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_40.png", "photo_37_2026-12-01_17-00-59.jpg"]}, {"id": 33, "question": "Основна релятивістська формула: E^2-p^2c^2=m^2c^2", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "photo", "explanation": "У правій частині формули має стояти c^4, а не c^2: правильне релятивістське співвідношення має вигляд E^2 - p^2 c^2 = m^2 c^4.", "page": "40", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_40.png", "photo_29_2026-12-01_17-00-59.jpg"]}, {"id": 34, "question": "Що вилітає з ядра при бета мінус розпаді?", "type": "multiple_choice", "options": ["нейтрино та позитрон", "антинейтрино та позитрон", "нейтрино та електрон", "антинейтрино та електрон"], "correct_index": 3, "correct_answer": "антинейтрино та електрон", "answer_source": "photo", "explanation": "При β⁻-розпаді всередині ядра нейтрон перетворюється на протон з вильотом електрона (e⁻) та електронного антинейтрино (ν̃).", "page": "19", "confidence": "high", "occurrences": 1, "sources": ["Screenshot_41.png"]}, {"id": 35, "question": "Що таке імовірнісна похибка?", "type": "multiple_choice", "options": ["це імовірність похибки", "це похибка імовірності", "похибка при довірчій імовірності 0,68", "похибка при довірчій імовірності 0,5"], "correct_index": 3, "correct_answer": "похибка при довірчій імовірності 0,5", "answer_source": "photo", "explanation": "Імовірнісною похибкою називають таку величину відхилення (довірчий інтервал), у межах якої результат вимірювання потрапляє з довірчою імовірністю P = 0,5 (50 %).", "page": "", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_42.png", "photo_21_2026-12-01_17-00-59.jpg"]}, {"id": 36, "question": "Радіаційні втрати протона при тій же енергії приблизно на шість порядків менші, ніж для електронів", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "photo", "explanation": "Інтенсивність гальмівного випромінювання обернено пропорційна квадрату маси частинки, а оскільки протон приблизно у 1836 разів важчий за електрон, його радіаційні втрати при тій же енергії менші приблизно на 6 порядків (~3,4·10^6 разів).", "page": "100", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_42.png", "photo_32_2026-12-01_17-00-59.jpg"]}, {"id": 37, "question": "Радіаційні втрати в основному обумовлені", "type": "multiple_choice", "options": ["гальмуванням частинок в полі атома", "гальмуванням частинок в полі ядра", "гальмуванням частинок в вакуумі", "гальмуванням частинок в полі електрона"], "correct_index": 1, "correct_answer": "гальмуванням частинок в полі ядра", "answer_source": "photo", "explanation": "Згідно з методичкою, на відміну від іонізаційних втрат (зіткнення з атомними електронами), радіаційні втрати енергії зарядженої частинки обумовлені її гальмуванням (прискоренням) у кулонівському полі ядра атома.", "page": "100", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_42.png", "photo_31_2026-12-01_17-00-59.jpg"]}, {"id": 38, "question": "Яка розмірність поперечного перерізу?", "type": "multiple_choice", "options": ["фм", "барн", "бар", "см"], "correct_index": 1, "correct_answer": "барн", "answer_source": "photo", "explanation": "Поперечний переріз взаємодії має розмірність площі, а найпоширенішою одиницею його вимірювання в ядерній фізиці є барн (1 барн = 10⁻²⁴ см²).", "page": "37", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_43.png", "photo_28_2026-12-01_17-00-59.jpg"]}, {"id": 39, "question": "Що таке - дельта електрони?", "type": "multiple_choice", "options": ["первинні високоенергетичні електрони, що здатні до іонізації атомів", "електрони, які використовуються в дельта експериментах", "вторинні високоенергетичні електрони, що здатні до іонізації атомів", "електорни, що мають розподіл дельта функції"], "correct_index": 2, "correct_answer": "вторинні високоенергетичні електрони, що здатні до іонізації атомів", "answer_source": "photo", "explanation": "Дельта-електронами (δ-електронами) називають вторинні електрони високої енергії, вибиті первинною іонізуючою частинкою, які самі здатні викликати подальшу іонізацію атомів речовини.", "page": "", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_43.png", "photo_39_2026-12-01_17-00-59.jpg"]}, {"id": 40, "question": "Фотоефект найбільш імовірний на зовнішніх оболонках атома", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "photo", "explanation": "Твердження хибне: фотоефект найбільш імовірний на внутрішніх (найглибших) оболонках атома, насамперед на K-оболонці (σ_L/σ_K ≈ 1/5, σ_M/σ_K ≈ 1/20).", "page": "124", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_44.png", "photo_34_2026-12-01_17-00-59.jpg"]}, {"id": 41, "question": "в іонізаційні енергетичні втрати основний внесок роблять зіткнення з атомними електронами", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "photo", "explanation": "Твердження правильне: основний внесок в іонізаційні втрати енергії заряджених частинок роблять кулонівські зіткнення з атомними електронами середовища.", "page": "100", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_44.png", "photo_20_2026-12-01_17-00-59.jpg"]}, {"id": 42, "question": "радіаційні втрати з ростом енергії частинки", "type": "multiple_choice", "options": ["ростуть лінійно", "зменшуються обернено пропорційно", "ростуть квадратично", "не змінюються"], "correct_index": 0, "correct_answer": "ростуть лінійно", "answer_source": "photo", "explanation": "З формули (dE/dx)_рад = E / t_r випливає, що радіаційні втрати прямо пропорційні енергії частинки E, тобто зростають лінійно з ростом енергії.", "page": "100", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_44.png", "photo_19_2026-12-01_17-00-59.jpg"]}, {"id": 43, "question": "Енергія, при якій радіаційні втрати дорівнюють іонізаційним називається", "type": "multiple_choice", "options": ["пороговою енергією", "енергетичною радіаційною довжиною", "енергією критичного переходу", "критичною енергією"], "correct_index": 3, "correct_answer": "критичною енергією", "answer_source": "photo", "explanation": "Енергія електрона, при якій радіаційні втрати енергії зрівнюються з іонізаційними ((dE/dx)_рад / (dE/dx)_іоніз = 1), називається критичною енергією (E_кр ≈ 800/Z МеВ).", "page": "101", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_45.png", "photo_18_2026-12-01_17-00-59.jpg"]}, {"id": 44, "question": "Розподіл випромінювання гальмівних фотонів за енергіями має дискретний спектр", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "photo", "explanation": "Твердження хибне: розподіл гальмівних фотонів за енергіями (спектр Шиффа) має неперервний, а не дискретний спектр.", "page": "105", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_45.png", "photo_17_2026-12-01_17-00-59.jpg"]}, {"id": 45, "question": "Верхня межа спектра гальмівних фотонів визначається кінетичною енергією електрона", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "photo", "explanation": "Твердження правильне: максимальна енергія гальмівного фотона (верхня межа спектра) визначається кінетичною енергією електрона T_e = E_e − m_e c².", "page": "105", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_45.png", "photo_16_2026-12-01_17-00-59.jpg"]}, {"id": 46, "question": "Спектр гальмівних гама-квантів називається", "type": "multiple_choice", "options": ["спектром Фермі", "спектром Кюрі", "спектром Шиффа", "іонізаційним спектром"], "correct_index": 2, "correct_answer": "спектром Шиффа", "answer_source": "photo", "explanation": "У курсі ВІВР неперервний енергетичний спектр гальмівних фотонів (гамма-квантів) має назву спектра Шиффа.", "page": "105", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_45.png", "photo_15_2026-12-01_17-00-59.jpg"]}, {"id": 47, "question": "Для важких частинок визначають середній пробіг R_a – як товщина шару речовини,", "type": "multiple_choice", "options": ["після проходження якого поглинається 1/2 частинок", "після проходження якого поглинається 90% частинок", "після проходження якого поглинається 1/3 частинок", "після проходження якого поглинається 68% частинок"], "correct_index": 0, "correct_answer": "після проходження якого поглинається 1/2 частинок", "answer_source": "photo", "explanation": "Для важких заряджених частинок середній пробіг R_a визначається як товщина шару речовини, після проходження якого поглинається половина (1/2) частинок пучка.", "page": "107", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_46.png", "photo_14_2026-12-01_17-00-59.jpg"]}, {"id": 48, "question": "гальмівна здатність речовини характеризуються питомими електричним втратами", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "photo", "explanation": "Твердження хибне: гальмівна здатність речовини характеризується питомими енергетичними втратами dE/dx, а не «електричними» втратами.", "page": "110", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_46.png", "photo_13_2026-12-01_17-00-59.jpg"]}, {"id": 49, "question": "Пік Брегга з\"являється завдяки швидкому зменшенню перерізу взаємодії при зменшенні енергії частинки", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "photo", "explanation": "Позначено на фото. Пік Брегга виникає завдяки швидкому збільшенню (а не зменшенню) перерізу іонізаційної взаємодії та питомих втрат енергії при зменшенні швидкості (енергії) зарядженої частинки наприкінці її пробігу.", "page": "", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_46.png", "photo_12_2026-12-01_17-00-59.jpg"]}, {"id": 50, "question": "Дійсний пробіг електрона в речовині в 1.3÷2 рази менший за екстрапольований", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "photo", "explanation": "Позначено на фото. Згідно з методичкою (стор. 112), дійсний пробіг електрона в речовині в 1,3÷2 рази більший (а не менший) за екстрапольований, оскільки траєкторія електрона сильно викривлена внаслідок багаторазового розсіяння.", "page": "112", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_46.png", "photo_11_2026-12-01_17-00-59.jpg"]}, {"id": 51, "question": "шар половинного ослаблення – шар речовини, після проходження якого пучок γ-квантів ослаблюється", "type": "multiple_choice", "options": ["в 2 рази", "в 1/ 2 рази", "в е раз", "в 2^3 рази"], "correct_index": 0, "correct_answer": "в 2 рази", "answer_source": "photo", "explanation": "Позначено на фото. За визначенням у методичці (стор. 118), шар половинного ослаблення d₁/₂ — це товщина шару речовини, після проходження якого інтенсивність пучка γ-квантів ослаблюється в 2 рази.", "page": "118", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_47.png", "photo_10_2026-12-01_17-00-59.jpg"]}, {"id": 52, "question": "Коли пучок фотонів ослаблюється в е раз на шляху 1/μ, коефіцієнт \"μ\" називається", "type": "multiple_choice", "options": ["масовий коефіцієнт ослаблення", "лінійний коефіцієнт ослаблення", "лінійний коефіцієнт поглинання", "експоненційний коефіцієнт ослаблення"], "correct_index": 1, "correct_answer": "лінійний коефіцієнт ослаблення", "answer_source": "photo", "explanation": "Позначено на фото. Фізичний сенс лінійного коефіцієнта ослаблення μ полягає в тому, що пучок фотонів ослаблюється в e раз на шляху 1/μ, який є середнім вільним пробігом γ-кванта в речовині до взаємодії (стор. 118).", "page": "118", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_47.png", "photo_9_2026-12-01_17-00-59.jpg"]}, {"id": 53, "question": "Основні види взаємодії гама-квантів з речовиною", "type": "multiple_choice", "options": ["Релєєвське розсіяння, ефект утворення пар", "гальмівне випромінювання, комптонівське розсіяння, утворення пар", "фотоефект, комптонівське розсіяння, ефект утворення пар", "розсіяння Брегга, утворення комптонівських пар"], "correct_index": 2, "correct_answer": "фотоефект, комптонівське розсіяння, ефект утворення пар", "answer_source": "photo", "explanation": "Позначено на фото. Згідно з методичкою (стор. 121, 134), основну роль для реєстрації та ослаблення γ-квантів відіграють три процеси: фотоефект, комптонівське розсіяння та ефект утворення електрон-позитронних пар.", "page": "121", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_47.png", "photo_8_2026-12-01_17-00-59.jpg"]}, {"id": 54, "question": "Фотоефект – це взаємодія γ-кванта з атомом як із зв'язаною системою", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "photo", "explanation": "Позначено на фото. Фотоефект — це взаємодія γ-кванта з атомом як із зв'язаною системою, оскільки на вільному електроні він неможливий через неможливість одночасного виконання законів збереження енергії та імпульсу (стор. 121).", "page": "121", "confidence": "high", "occurrences": 2, "sources": ["Screenshot_48.png", "photo_7_2026-12-01_17-00-59.jpg"]}, {"id": 55, "question": "Вібіркове значення статистичної величини завжди розподілене за нормальним законом", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Закони розподілу статистичних величин можуть бути різноманітними (в загальному випадку — довільними); зокрема, для дискретних величин у ядерній фізиці використовується розподіл Пуассона, а не лише нормальний закон (стор. 49).", "page": "49", "confidence": "high", "occurrences": 1, "sources": ["photo_10_2026-12-01_16-59-02.jpg"]}, {"id": 56, "question": "Середнє значення розподілене по закону Пуасона", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Згідно з центральною граничною теоремою (стор. 54, 61), вибіркове середнє прямує при збільшенні кількості випробувань до нормального розподілу (із середнім μ і дисперсією σ²/n), а не до розподілу Пуассона.", "page": "61", "confidence": "high", "occurrences": 1, "sources": ["photo_11_2026-12-01_16-59-43.jpg"]}, {"id": 57, "question": "Початковий момент також називається математичним сподіванням, або теоретичним середнім значенням випадкової величини", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "Це дослівне визначення з методички (стор. 53): початковий момент (першого порядку) також називається математичним сподіванням, або теоретичним середнім значенням випадкової величини.", "page": "53", "confidence": "high", "occurrences": 1, "sources": ["photo_12_2026-12-01_16-59-43.jpg"]}, {"id": 58, "question": "Якщо випадкова величина набуває всіх значень із деякого числового інтервалу, то вона називається неперервною.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "Це дослівне визначення з методички (стор. 50): якщо випадкова величина набуває всіх значень із деякого числового інтервалу, то вона називається неперервною.", "page": "50", "confidence": "high", "occurrences": 1, "sources": ["photo_13_2026-12-01_16-59-43.jpg"]}, {"id": 59, "question": "При малих значеннях μ розподіл абсолютно симетричний", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Згідно з методичкою (стор. 61), для розподілу Пуассона при малих значеннях μ розподіл сильно несиметричний, і лише при достатньо великому μ він набуває симетричного вигляду.", "page": "61", "confidence": "high", "occurrences": 1, "sources": ["photo_14_2026-12-01_16-59-43.jpg"]}, {"id": 60, "question": "Для довірчої імовірності P=0.68 довірчий інтервал складає 2σ.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Для нормального розподілу при довірчій імовірності P = 0,683 (≈ 0,68) довірчий інтервал складає σ (межі x₀ ± σ), тоді як довірчий інтервал 2σ відповідає імовірності P = 0,954 (стор. 56).", "page": "56", "confidence": "high", "occurrences": 1, "sources": ["photo_15_2026-12-01_16-59-43.jpg"]}, {"id": 61, "question": "Середньоквадратичне відхилення є мірою розкиду значень випадкової величини навколо її математичного сподівання", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "У методичці прямо зазначено, що середньоквадратичне відхилення σ є мірою розкиду значень випадкової величини навколо її математичного сподівання.", "page": "53", "confidence": "high", "occurrences": 1, "sources": ["photo_16_2026-12-01_16-59-43.jpg"]}, {"id": 62, "question": "Як ще називається середньоквадратичне відхилення?", "type": "multiple_choice", "options": ["дисперсія", "стандартне відхилення", "не стандартне відхилення", "ймовірнісне відхилення"], "correct_index": 1, "correct_answer": "стандартне відхилення", "answer_source": "metodychka", "explanation": "Згідно з методичкою, інша назва середньоквадратичного відхилення σ — стандартне відхилення (або стандартна похибка).", "page": "53", "confidence": "high", "occurrences": 1, "sources": ["photo_17_2026-12-01_16-59-43.jpg"]}, {"id": 63, "question": "Як називається γ в релятивістській механіці?", "type": "multiple_choice", "options": ["Лоренц стала", "Лоренц фактор", "Роланд фактор", "стала квантування"], "correct_index": 1, "correct_answer": "Лоренц фактор", "answer_source": "metodychka", "explanation": "У релятивістській механіці величина γ = 1/√(1 − β²) має назву лоренц-фактора.", "page": "40", "confidence": "high", "occurrences": 1, "sources": ["photo_18_2026-12-01_16-59-43.jpg"]}, {"id": 64, "question": "втрати енергії зарядженої частинки на випромінювання фотонів при гальмуванні (прискоренні) в полі ядра атома - це", "type": "multiple_choice", "options": ["прості втрати", "радіаційні втрати", "іонізаційні втрати", "іонізаційні та радіаційні разомвтрати"], "correct_index": 1, "correct_answer": "радіаційні втрати", "answer_source": "metodychka", "explanation": "Втрати енергії зарядженої частинки на випромінювання фотонів при гальмуванні (прискоренні) в полі ядра атома називаються радіаційними втратами енергії.", "page": "88", "confidence": "high", "occurrences": 1, "sources": ["photo_1_2026-12-01_16-59-02.jpg"]}, {"id": 65, "question": "Оже електрони з більшою імовірністю з’являються при фотоефекті на атомах з малими і середніми значеннями Z", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "За даними методички, Оже-електрони з більшою ймовірністю з’являються при фотоефекті на атомах із малими та середніми значеннями атомного номера Z.", "page": "124", "confidence": "high", "occurrences": 1, "sources": ["photo_1_2026-12-01_17-00-59.jpg"]}, {"id": 66, "question": "значення параметру μ (в розподілі Пуассона) обов’язково повинно бути цілим", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "У методичці прямо наголошується, що значення параметра μ (математичного сподівання) у розподілі Пуассона не обов’язково повинно бути цілим.", "page": "61", "confidence": "high", "occurrences": 1, "sources": ["photo_20_2026-12-01_16-59-43.jpg"]}, {"id": 67, "question": "Частота перехідного випромінювання прямо пропорційна енергії зарядженої частинки, яка рухається", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "Згідно з методичкою, частота перехідного випромінювання займає широку область і прямо пропорційна енергії зарядженої частинки, яка рухається.", "page": "143", "confidence": "high", "occurrences": 1, "sources": ["photo_22_2026-12-01_17-00-59.jpg"]}, {"id": 68, "question": "Нормальний розподіл використовується для дискретних випадкових величин", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Нормальний розподіл (розподіл Гауса) використовується для неперервних випадкових величин, тоді як для дискретних величин застосовують розподіл Пуассона.", "page": "49", "confidence": "high", "occurrences": 1, "sources": ["photo_23_2026-12-01_17-00-59.jpg"]}, {"id": 69, "question": "формула для β в релятивістській механіці - β=c·v", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "У релятивістській механіці безрозмірний параметр β визначається як відношення швидкості частинки до швидкості світла (β = v/c), а не як їхній добуток.", "page": "40", "confidence": "high", "occurrences": 1, "sources": ["photo_24_2026-12-01_17-00-59.jpg"]}, {"id": 70, "question": "Інтенсивність і спектр черенковського випромінювання сильно залежить від типу речовини", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "На відміну від люмінесценції, інтенсивність і спектр черенковського випромінювання майже не залежать від типу речовини, її чистоти та температури.", "page": "137", "confidence": "high", "occurrences": 1, "sources": ["photo_25_2026-12-01_17-00-59.jpg"]}, {"id": 71, "question": "Пробіг α-частинок в твердій речовині складає приблизно один см", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "У твердих речовинах пробіг α-частинок складає приблизно десятки мікрометрів, а не сантиметр (сантиметри характерні для пробігу в повітрі).", "page": "110", "confidence": "high", "occurrences": 1, "sources": ["photo_26_2026-12-01_17-00-59.jpg"]}, {"id": 72, "question": "Чому на довжині насичення (L_sat ≈ 20 L_g) ріст потужності FEL припиняється?", "type": "multiple_choice", "options": ["Усі електрони пучка повністю зупиняються", "Постійні магніти ондулятора розмагнічуються", "Сильне поле збільшує розкид енергій і руйнує мікрозгустки", "Електрони вдаряються об вихідне дзеркало резонатора"], "correct_index": 2, "correct_answer": "Сильне поле збільшує розкид енергій і руйнує мікрозгустки", "answer_source": "physics_knowledge", "explanation": "При досягненні довжини насичення в лазері на вільних електронах (FEL) сильне поле випромінювання збільшує розкид енергій електронів і призводить до руйнування мікрозгустків (дегрупування), що припиняє експоненціальний ріст потужності.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_29_2026-12-01_16-59-43.jpg"]}, {"id": 73, "question": "іонізаційні втрати енергії і втрати на збудження атомів мають значний внесок для важких та легких заряджених частинок", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "Згідно з методичкою, іонізаційні втрати енергії та втрати на збудження атомів роблять значний внесок як для важких, так і для легких заряджених частинок (на відміну від радіаційних втрат, які суттєві лише для легких частинок).", "page": "88", "confidence": "high", "occurrences": 1, "sources": ["photo_2_2026-12-01_16-59-02.jpg"]}, {"id": 74, "question": "Переріз фотоефекту на атомі залежить від Z, як", "type": "multiple_choice", "options": ["1/Z", "Z^5", "z^6", "Z"], "correct_index": 1, "correct_answer": "Z^5", "answer_source": "metodychka", "explanation": "Переріз фотоефекту на атомі (головним чином на К-оболонці) пропорційний п'ятому степеню заряду ядра атома Z (σ_ф ∝ Z^5 / E_γ^(7/2)).", "page": "123", "confidence": "high", "occurrences": 1, "sources": ["photo_2_2026-12-01_17-00-59.jpg"]}, {"id": 75, "question": "Якщо посилити магнітне поле ондулятора (параметр K), резонансна довжина хвилі FEL зменшиться.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "Резонансна довжина хвилі FEL визначається формулою λ_r = (λ_u / 2γ^2)·(1 + K^2/2). При посиленні магнітного поля ондулятора параметр K зростає, тому резонансна довжина хвилі λ_r збільшується, а не зменшується.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_30_2026-12-01_16-59-43.jpg"]}, {"id": 76, "question": "Чому на 3-й стадії SASE потужність випромінювання зростає на 8–9 порядків?", "type": "multiple_choice", "options": ["В ондулятор вмикають додатковий оптичний лазер", "Кількість електронів у пучку зростає в мільярд разів", "Електрони переходять на нижчі енергетичні рівні атома", "Електрони групуються в мікрозгустки і світять синфазно (∝ N_e^2)"], "correct_index": 3, "correct_answer": "Електрони групуються в мікрозгустки і світять синфазно (∝ N_e^2)", "answer_source": "physics_knowledge", "explanation": "У режимі SASE взаємодія пучка з власним випромінюванням призводить до мікрогрупування електронів з періодом λ_r, завдяки чому вони випромінюють когерентно (синфазно), і потужність стає пропорційною N_e^2 замість N_e.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_31_2026-12-01_16-59-43.jpg"]}, {"id": 77, "question": "Чому рентгенівські FEL працюють у режимі SASE за один прохід без дзеркал?", "type": "multiple_choice", "options": ["Дзеркала нормального падіння майже не відбивають рентген (R ≈ 0)", "Рентген летить швидше за світло і пробиває дзеркала", "На дзеркала просто не вистачає грантового бюджету", "У глибокому вакуумі дзеркала миттєво запотівають"], "correct_index": 0, "correct_answer": "Дзеркала нормального падіння майже не відбивають рентген (R ≈ 0)", "answer_source": "physics_knowledge", "explanation": "У рентгенівському діапазоні показник заломлення речовин дуже близький до одиниці, тому дзеркала нормального падіння практично не відбивають випромінювання і неможливо створити звичайний оптичний резонатор.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_32_2026-12-01_16-59-43.jpg"]}, {"id": 78, "question": "В ондуляторі періодичне магнітне поле змушує релятивістські електрони коливатися впоперек осі прольоту.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "В ондуляторі створено періодичне знакозмінне поперечне магнітне поле, яке під дією сили Лоренца змушує релятивістські електрони здійснювати поперечні коливання відносно осі прольоту.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_33_2026-12-01_16-59-43.jpg"]}, {"id": 79, "question": "Як залежить від енергії гамма-квантів переріз фотоефекту на атомі ?", "type": "multiple_choice", "options": ["зростає зі збільшенням енергії гама кванту , як E^(7/2)", "обернено пропорційно енергії, як E^(3/2)", "не залежить від енергії гамма кванту", "обернено пропорційно енергії, як E^(7/2)"], "correct_index": 3, "correct_answer": "обернено пропорційно енергії, як E^(7/2)", "answer_source": "metodychka", "explanation": "Для енергій фотонів порядку енергії спокою електрона (і не надто близьких до К-краю) переріз фотоефекту на атомі обернено пропорційний енергії гамма-кванта в степені 7/2 (σ_ф ∝ Z^5 / E_γ^(7/2)).", "page": "123", "confidence": "high", "occurrences": 1, "sources": ["photo_33_2026-12-01_17-00-59.jpg"]}, {"id": 80, "question": "Умова резонансу FEL: на скільки світло випереджає електрон за 1 період ондулятора?", "type": "multiple_choice", "options": ["На половину періоду ондулятора λ_u / 2", "Рівно на одну довжину хвилі випромінювання λ_r", "Рівно на один сантиметр", "Ні на скільки — вони летять з однаковою швидкістю"], "correct_index": 1, "correct_answer": "Рівно на одну довжину хвилі випромінювання λ_r", "answer_source": "physics_knowledge", "explanation": "Умова резонансу в ондуляторі (FEL) вимагає, щоб за один період ондулятора λ_u електромагнітна хвиля випереджала електрон рівно на одну довжину хвилі випромінювання λ_r, забезпечуючи конструктивну інтерференцію.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_34_2026-12-01_16-59-43.jpg"]}, {"id": 81, "question": "Що дозволяє плавно змінювати довжину хвилі лазера на вільних електронах (FEL)?", "type": "multiple_choice", "options": ["Заміна робочого газу всередині ондулятора", "Зміна енергії вільних електронів або поля магнітів", "Перехід електронів між дискретними рівнями атома", "Перемикач «Інфрачервоний / Рентген» на пульті"], "correct_index": 1, "correct_answer": "Зміна енергії вільних електронів або поля магнітів", "answer_source": "physics_knowledge", "explanation": "Оскільки λ_r = (λ_u / 2γ^2)·(1 + K^2/2), довжину хвилі FEL можна плавно перестроювати шляхом зміни енергії пучка електронів (фактора γ) або напруженості магнітного поля ондулятора (параметра K).", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_35_2026-12-01_16-59-43.jpg"]}, {"id": 82, "question": "Важкі ядра (наприклад, свинець) сповільнюють нейтрони за меншу кількість зіткнень, ніж легкі ядра.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "При пружному розсіянні на важкому ядрі нейтрон втрачає дуже малу частку своєї енергії (середня втрата обернено пропорційна масовому числу A), тому для сповільнення на важких ядрах потрібно значно більше зіткнень, ніж на легких.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_36_2026-12-01_16-59-43.jpg"]}, {"id": 83, "question": "Черенковське випромінювання має дискретний спектр", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "Черенковське випромінювання має неперервний спектр (інтенсивність пропорційна 1/λ^2 у діапазоні довжин хвиль, де виконується умова β·n(λ) > 1), а не дискретний.", "page": "", "confidence": "high", "occurrences": 2, "sources": ["photo_36_2026-12-01_17-00-59.jpg", "photo_45_2026-12-01_17-00-59.jpg"]}, {"id": 84, "question": "Чому в реакторі ILL беруть дорогу важку воду (D₂O) замість звичайної (H₂O)?", "type": "multiple_choice", "options": ["Важка вода краще гальмує нейтрони за один удар", "Важка вода не закипає в активній зоні", "Дейтерій майже не поглинає нейтрони (у 600 разів менше за H)", "Важка вода сама по собі ділиться і генерує нові нейтрони"], "correct_index": 2, "correct_answer": "Дейтерій майже не поглинає нейтрони (у 600 разів менше за H)", "answer_source": "physics_knowledge", "explanation": "На відміну від звичайної води (протію), дейтерій має надзвичайно малий переріз захоплення теплових нейтронів (приблизно у 600 разів менший), що дозволяє отримувати в дослідницькому реакторі ILL надвисокі потоки нейтронів без значних втрат на поглинання.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_37_2026-12-01_16-59-43.jpg"]}, {"id": 85, "question": "Розсіяння повільних нейтронів на ядрі в системі центра мас є ізотропним.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "Для повільних нейтронів довжина хвилі де Бройля набагато більша за радіус дії ядерних сил, тому розсіяння відбувається переважно в сферично симетричній s-хвилі (l = 0). Отже, кутовий розподіл розсіяння в системі центра мас є ізотропним.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_38_2026-12-01_16-59-43.jpg"]}, {"id": 86, "question": "Комптонівське розсіяння неможливе на вільному електроні", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "На вільному електроні неможливий фотоефект, тоді як комптонівське розсіяння якраз можливе і в першому наближенні розглядається як пружне зіткнення гамма-кванта з вільним електроном.", "page": "127", "confidence": "high", "occurrences": 1, "sources": ["photo_38_2026-12-01_17-00-59.jpg"]}, {"id": 87, "question": "Скільки максимум енергії втрачає нейтрон за 1 лобовий удар об протон (¹H)", "type": "multiple_choice", "options": ["25%", "50%", "75%", "100%"], "correct_index": 3, "correct_answer": "100%", "answer_source": "physics_knowledge", "explanation": "Оскільки маси нейтрона та протона практично однакові (m_n ≈ m_p), при центральному (лобовому) пружному зіткненні нейтрон може передати протону всю свою кінетичну енергію, тобто до 100%.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_39_2026-12-01_16-59-43.jpg"]}, {"id": 88, "question": "Всі заряджені частинки втрачають свою енергію головним чином за рахунок взаємодії електричного поля частинки з", "type": "multiple_choice", "options": ["з електричними полями виключно ядер речовини, через яку вонипроходять", "з електричними полями електронів та ядер речовини, через яку вони проходять", "з електричними полями тільки електронів речовини, через яку вони проходять", "вони не взаємодіють з речовинию"], "correct_index": 1, "correct_answer": "з електричними полями електронів та ядер речовини, через яку вони проходять", "answer_source": "metodychka", "explanation": "У методичці прямо вказано, що всі заряджені частинки втрачають енергію головним чином за рахунок взаємодії їхнього електричного поля з електричними полями електронів та ядер матеріалів, через які вони проходять.", "page": "88", "confidence": "high", "occurrences": 1, "sources": ["photo_3_2026-12-01_16-59-02.jpg"]}, {"id": 89, "question": "Переріз утворення пар на атомі залежить від", "type": "multiple_choice", "options": ["1/Z^2", "Z", "Z^5", "Z^2"], "correct_index": 3, "correct_answer": "Z^2", "answer_source": "metodychka", "explanation": "Згідно з методичкою, переріз утворення електрон-позитронних пар на атомі пропорційний квадрату зарядового числа Z^2 (а на електроні атома — Z).", "page": "133", "confidence": "high", "occurrences": 1, "sources": ["photo_3_2026-12-01_17-00-59.jpg"]}, {"id": 90, "question": "Що дозволяє знайти метод часу прольоту (ToF) на імпульсному джерелі?", "type": "multiple_choice", "options": ["Одночасно точну координату й імпульс попри принцип Гейзенберга", "Точний час до бета-розпаду конкретного нейтрона", "Електричний заряд та масу спокою нейтрона", "Швидкість, енергію та довжину хвилі кожного нейтрона"], "correct_index": 3, "correct_answer": "Швидкість, енергію та довжину хвилі кожного нейтрона", "answer_source": "physics_knowledge", "explanation": "Метод часу прольоту (ToF) полягає у вимірюванні часу проходження нейтроном відомої відстані від імпульсного джерела до детектора, що дозволяє безпосередньо обчислити його швидкість, кінетичну енергію та довжину хвилі де Бройля.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_40_2026-12-01_16-59-43.jpg"]}, {"id": 91, "question": "Математичне сподівання в розподілі Пуассона може бути не цілою величиною", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "Хоча реалізації випадкової величини в розподілі Пуассона є цілими невід'ємними числами, математичне сподівання (середнє значення μ) є довільним додатним дійсним числом і може бути не цілим.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_40_2026-12-01_17-00-59.jpg"]}, {"id": 92, "question": "У спаляційній мішені основна маса нейтронів (25–30 на протон) ізотропно «випаровується» зі збудженого ядра", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "При спаляції (сколюванні) важких ядер високоенергетичними протонами після короткої стадії внутрішньоядерного каскаду збуджене залишкове ядро ізотропно «випаровує» основну масу нейтронів (типово близько 20–30 на один протон).", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_41_2026-12-01_16-59-43.jpg"]}, {"id": 93, "question": "Які частинки розганяють у прискорювачі для бомбардування спаляційної мішені?", "type": "multiple_choice", "options": ["Рентгенівські фотони високої яскравості", "Високоенергетичні протони (~ 1 – 3 ГеВ)", "Важкі ядра урану-235", "Теплові нейтрони низьких енергій"], "correct_index": 1, "correct_answer": "Високоенергетичні протони (~ 1 – 3 ГеВ)", "answer_source": "physics_knowledge", "explanation": "У спаляційних джерелах нейтронів для бомбардування важкої мішені (наприклад, з вольфраму чи ртуті) у прискорювачах розганяють пучки високоенергетичних протонів з енергією порядку 1–3 ГеВ.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_42_2026-12-01_16-59-43.jpg"]}, {"id": 94, "question": "Переріз утворення електрон-позитронних пар не залежить від Z речовини", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Твердження хибне: згідно з методичкою, переріз утворення електрон-позитронних пар суттєво залежить від атомного номера речовини — на атомі він пропорційний Z^2, а на електроні атома — Z.", "page": "133", "confidence": "high", "occurrences": 1, "sources": ["photo_42_2026-12-01_17-00-59.jpg"]}, {"id": 95, "question": "Навіщо швидкі нейтрони після народження пропускають крізь модератор?", "type": "multiple_choice", "options": ["Щоб збільшити їхню довжину хвилі де Бройля до ~1–10 Å (сповільнити їх)", "Щоб відфільтрувати пучок від гамма-квантів", "Щоб розігріти нейтрони до температури плазми", "Щоб вони встигли подумати про свою поведінку"], "correct_index": 0, "correct_answer": "Щоб збільшити їхню довжину хвилі де Бройля до ~1–10 Å (сповільнити їх)", "answer_source": "physics_knowledge", "explanation": "Модератор сповільнює швидкі нейтрони до теплових або холодних енергій, що збільшує їхню довжину хвилі де Бройля до ~1–10 Å (порядку міжатомних відстаней у речовині) для проведення дифракційних та спектроскопічних досліджень.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_43_2026-12-01_16-59-43.jpg"]}, {"id": 96, "question": "У чому головна перевага рентгенівських лазерів (XFEL) над нейтронними пучками?", "type": "multiple_choice", "options": ["Вища чутливість до водню", "Більша маса частинок", "Неруйнівність зразка", "Фемтосекундна часова роздільна здатність"], "correct_index": 3, "correct_answer": "Фемтосекундна часова роздільна здатність", "answer_source": "physics_knowledge", "explanation": "Головна перевага рентгенівських лазерів на вільних електронах (XFEL) — генерація надкоротких фемтосекундних імпульсів, що забезпечує фемтосекундну часову роздільну здатність, тоді як чутливість до водню та неруйнівність зразка є перевагами нейтронів.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_44_2026-12-01_16-59-43.jpg"]}, {"id": 97, "question": "Теплові нейтрони зазвичай сильно руйнують біологічні зразки.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "Теплові нейтрони мають дуже малу кінетичну енергію (~25 меВ) і не мають електричного заряду, тому вони не спричиняють суттєвого радіаційного руйнування біологічних зразків. Саме це робить нейтронографію неруйнівним методом дослідження біомолекул.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_45_2026-12-01_16-59-43.jpg"]}, {"id": 98, "question": "Як інтенсивність пучка нейтронів залежить від товщини зразка?", "type": "multiple_choice", "options": ["Лінійно зростає", "Експоненційно спадає", "Не залежить від товщини", "Зростає квадратично"], "correct_index": 1, "correct_answer": "Експоненційно спадає", "answer_source": "physics_knowledge", "explanation": "Як і для інших нейтральних частинок, ослаблення вузького пучка нейтронів у речовині описується експоненційним законом I(d) = I₀·exp(−Σd), оскільки нейтрон вибуває з пучка внаслідок поодинокого акту поглинання або розсіяння.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_46_2026-12-01_16-59-43.jpg"]}, {"id": 99, "question": "Нейтрони можуть досліджувати магнітну структуру кристалів, бо мають власний магнітний момент.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "Незважаючи на відсутність електричного заряду, нейтрон має спін 1/2 і власний магнітний момент, завдяки чому взаємодіє з магнітними моментами атомів у кристалі та дозволяє досліджувати їхню магнітну структуру.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_47_2026-12-01_16-59-43.jpg"]}, {"id": 100, "question": "Який метод ґрунтується на заміні звичайної води (H₂O) на важку (D₂O)?", "type": "multiple_choice", "options": ["Метод Рітвельда", "Повне зовнішнє відбиття", "Варіація ізотопного контрасту", "Рефлектометрія"], "correct_index": 2, "correct_answer": "Варіація ізотопного контрасту", "answer_source": "physics_knowledge", "explanation": "Ізотопи водню (¹H та ²H/D) мають суттєво різні (навіть за знаком) довжини когерентного розсіяння нейтронів. Заміна H₂O на D₂O дозволяє змінювати розсіювальний контраст розчинника та виділяти окремі компоненти системи.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_48_2026-12-01_16-59-43.jpg"]}, {"id": 101, "question": "Які ізотопи є основними конвертерами для теплових нейтронів?", "type": "multiple_choice", "options": ["⁴He, ¹²C, ¹⁶O", "¹H, ²H, ¹⁴N", "⁵⁶Fe, ⁶³Cu, ²⁰⁸Pb", "³He, ¹⁰B, ⁶Li"], "correct_index": 3, "correct_answer": "³He, ¹⁰B, ⁶Li", "answer_source": "physics_knowledge", "explanation": "Ізотопи ³He, ¹⁰B і ⁶Li мають дуже великі перерізи захоплення теплових нейтронів та в результаті екзотермічних ядерних реакцій утворюють вторинні заряджені частинки, які легко реєструвати детектором.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_49_2026-12-01_16-59-43.jpg"]}, {"id": 102, "question": "З формули Бете (Бора) добре видно, що питомі іонізаційні втрати залежать прямо пропорційно від Z речовини", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Згідно з методичкою, питомі іонізаційні втрати у формулі Бете (Бора) прямо пропорційні густині речовини, але практично не залежать від атомного номера Z речовини, оскільки електронна густина на одиницю маси дуже слабо залежить від Z.", "page": "94", "confidence": "high", "occurrences": 1, "sources": ["photo_4_2026-12-01_16-59-02.jpg"]}, {"id": 103, "question": "Назва формули для перерізу комптонівського розсіяння", "type": "multiple_choice", "options": ["Томпсона", "Клейна-Нішини", "Рамо-Шоклі", "Черенкова"], "correct_index": 1, "correct_answer": "Клейна-Нішини", "answer_source": "metodychka", "explanation": "Квантово-механічний диференціальний переріз комптонівського розсіяння фотонів на вільних електронах описується формулою Клейна-Нішини.", "page": "129", "confidence": "high", "occurrences": 1, "sources": ["photo_4_2026-12-01_17-00-59.jpg"]}, {"id": 104, "question": "Амплітуда розсіяння нейтронів лінійно зростає із зарядом ядра Z, як у рентгенівських променів.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "physics_knowledge", "explanation": "На відміну від рентгенівських променів, амплітуда розсіяння яких лінійно зростає із зарядом ядра Z, нейтрони розсіюються на ядрах за рахунок ядерних сил, тому довжина розсіяння змінюється нерегулярно від елемента до елемента і навіть між різними ізотопами.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_50_2026-12-01_16-59-43.jpg"]}, {"id": 105, "question": "Що є основним об'єктом розсіяння нейтронів в атомі?", "type": "multiple_choice", "options": ["Ядро", "Електронна оболонка", "Вільні фотони", "Нейтрино"], "correct_index": 0, "correct_answer": "Ядро", "answer_source": "physics_knowledge", "explanation": "Оскільки нейтрон електрично нейтральний, він не має кулонівської взаємодії з електронною оболонкою атома і розсіюється переважно на атомному ядрі за рахунок сильних ядерних сил.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_51_2026-12-01_16-59-43.jpg"]}, {"id": 106, "question": "Дискримінація за формою імпульсу (PSD) допомагає позбутися гамма-фону.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "Дискримінація за формою імпульсу (PSD) дозволяє розрізняти сигнали від нейтронів і гамма-квантів (наприклад, в органічних сцинтиляторах за часом спаду імпульсу) та ефективно придушувати гамма-фон.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_52_2026-12-01_16-59-43.jpg"]}, {"id": 107, "question": "Яка порогова енергія, при якій ще випромінюється черенковське випромінювання?", "type": "multiple_choice", "options": ["швидкість частинки повинна бути v<c/n", "швидкість частинки повинна бути v>c", "швидкість частинки повинна бути v>c/n", "швидкість частинки повинна бути v>c*n"], "correct_index": 2, "correct_answer": "швидкість частинки повинна бути v>c/n", "answer_source": "metodychka", "explanation": "Випромінювання Черенкова-Вавілова виникає лише за умови β·n > 1, тобто коли швидкість зарядженої частинки в середовищі перевищує фазову швидкість світла в ньому: v > c/n.", "page": "139", "confidence": "high", "occurrences": 1, "sources": ["photo_52_2026-12-01_17-00-59.jpg"]}, {"id": 108, "question": "Через дефіцит ³He нові джерела, зокрема ESS, переходять на твердотільні конвертери на основі ¹⁰B.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "physics_knowledge", "explanation": "Через світовий дефіцит ізотопу ³He сучасні нейтронні комплекси, зокрема European Spallation Source (ESS), переходять на детектори з твердотільними тонкоплівковими конвертерами на основі ¹⁰B (зокрема ¹⁰B₄C).", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_53_2026-12-01_16-59-43.jpg"]}, {"id": 109, "question": "Що створюють заряджені частинки, які утворилися в детекторі після реакції-конвертера?", "type": "multiple_choice", "options": ["Нові теплові нейтрони", "Сильне магнітне поле", "Іонізацію або світло", "Гравітаційні хвилі"], "correct_index": 2, "correct_answer": "Іонізацію або світло", "answer_source": "physics_knowledge", "explanation": "Вторинні заряджені частинки (протони, альфа-частинки, ядра віддачі), утворені після ядерної реакції-конвертера, прямо взаємодіють із речовиною детектора, викликаючи іонізацію середовища або спалахи світла (сцинтиляцію).", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_55_2026-12-01_16-59-43.jpg"]}, {"id": 110, "question": "Реакції-конвертери для реєстрації теплових нейтронів виділяють енергію.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "При захопленні повільних (теплових) нейтронів ядрами-конвертерами виділяється велика енергія зв'язку (екзотермічні реакції), яка передається продуктам реакції та забезпечує можливість їх реєстрації.", "page": "8", "confidence": "high", "occurrences": 1, "sources": ["photo_57_2026-12-01_16-59-43.jpg"]}, {"id": 111, "question": "Яка типова енергія теплового нейтрона?", "type": "multiple_choice", "options": ["≈ 25 меВ", "≈ 25 еВ", "≈ 25 кеВ", "≈ 25 МеВ"], "correct_index": 0, "correct_answer": "≈ 25 меВ", "answer_source": "physics_knowledge", "explanation": "Теплові нейтрони перебувають у тепловій рівновазі з речовиною при кімнатній температурі (близько 300 К), тому їхня типова кінетична енергія становить kT ≈ 0,025 еВ = 25 меВ.", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_58_2026-12-01_16-59-43.jpg"]}, {"id": 112, "question": "Тепловий нейтрон має достатньо енергії, щоб напряму іонізувати атом.", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 1, "correct_answer": "Ні", "answer_source": "metodychka", "explanation": "Нейтрон не має електричного заряду і не може прямо іонізувати атоми кулонівською взаємодією, а кінетична енергія теплового нейтрона (~0,025 еВ) значно менша за енергію іонізації атомів.", "page": "8", "confidence": "high", "occurrences": 1, "sources": ["photo_59_2026-12-01_16-59-43.jpg"]}, {"id": 113, "question": "З формули Бете (Бора) добре видно, що питомі іонізаційні втрати залежать від густини речовини", "type": "multiple_choice", "options": ["обернено пропорційно", "квадратично", "прямо пропорційно", "експоненційно"], "correct_index": 2, "correct_answer": "прямо пропорційно", "answer_source": "metodychka", "explanation": "У методичці прямо зазначено, що з формули Бете (Бора) питомі іонізаційні втрати енергії залежать прямо пропорційно від густини речовини.", "page": "94", "confidence": "high", "occurrences": 1, "sources": ["photo_5_2026-12-01_16-59-02.jpg"]}, {"id": 114, "question": "Як переріз розсіяння γ-кванта на електроні залежить від заряду атомів речовини (Z)?", "type": "multiple_choice", "options": ["як Z^2", "не залежить від Z", "прямопропорційно Z", "оберненопропорційно Z"], "correct_index": 1, "correct_answer": "не залежить від Z", "answer_source": "physics_knowledge", "explanation": "Переріз комптонівського розсіяння γ-кванта на одному вільному електроні (формула Клейна—Нішини) залежить лише від енергії фотона і не залежить від атомного номера Z речовини (від Z прямо пропорційно залежить переріз на цілому атомі).", "page": "", "confidence": "high", "occurrences": 1, "sources": ["photo_5_2026-12-01_17-00-59.jpg"]}, {"id": 115, "question": "при розсіянні на легких частинках, важкі слабо відхиляються від початкового напряму (в порівнянні з розсіянням на ядрах)", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "При розсіянні важких частинок (протонів, ядер) на легких (електронах) максимальний кут розсіяння малий, тому важкі частинки слабо відхиляються від початкового напрямку порівняно з розсіянням на ядрах.", "page": "86", "confidence": "high", "occurrences": 1, "sources": ["photo_6_2026-12-01_16-59-02.jpg"]}, {"id": 116, "question": "Як залежить від Лоренц фактору γ інтенсивність перехідного випромінювання?", "type": "multiple_choice", "options": ["прямо пропорційна γ^2", "обернено пропорційна γ", "прямо пропорційна γ3", "прямо пропорційна γ"], "correct_index": 3, "correct_answer": "прямо пропорційна γ", "answer_source": "metodychka", "explanation": "Згідно з методичкою, інтенсивність перехідного випромінювання прямо пропорційна Лоренц-фактору γ зарядженої частинки.", "page": "143", "confidence": "high", "occurrences": 1, "sources": ["photo_6_2026-12-01_17-00-59.jpg"]}, {"id": 117, "question": "лабораторна система координат (ЛСК), пов’язана з", "type": "multiple_choice", "options": ["з часом", "з простором", "ядром-мішенню, яке на початку рухається зі швидкістю світла", "ядром-мішенню, яке на початку знаходиться в стані спокою"], "correct_index": 3, "correct_answer": "ядром-мішенню, яке на початку знаходиться в стані спокою", "answer_source": "metodychka", "explanation": "У методичці лабораторна система координат (ЛСК) визначається як система, пов'язана з ядром-мішенню, яке на початку взаємодії знаходиться в стані спокою.", "page": "81", "confidence": "high", "occurrences": 1, "sources": ["photo_7_2026-12-01_16-59-02.jpg"]}, {"id": 118, "question": "можна розглядати критерій непоганого опису експериментальних даних теоретичною кривою, коли нормований χ^2 має величину", "type": "multiple_choice", "options": ["порядку \"0\"", "прямує до нескінченності", "порядку \"1\"", "порядку \"10\""], "correct_index": 2, "correct_answer": "порядку \"1\"", "answer_source": "metodychka", "explanation": "Якщо теоретична крива добре описує експериментальні дані, середнє відхилення дорівнює похибці σ, тому нормований критерій χ² на одну ступінь вільності має величину порядку 1.", "page": "77", "confidence": "high", "occurrences": 1, "sources": ["photo_8_2026-12-01_16-59-02.jpg"]}, {"id": 119, "question": "МНК слідує з принципу макс. правдоподібності тільки за умови, що результати вимірювань розподілені за нормальним законом", "type": "true_false", "options": ["Так", "Ні"], "correct_index": 0, "correct_answer": "Так", "answer_source": "metodychka", "explanation": "У методичці спеціально наголошується, що метод найменших квадратів випливає з принципу максимальної правдоподібності лише за умови нормального (гаусівського) розподілу результатів вимірювань.", "page": "75", "confidence": "high", "occurrences": 1, "sources": ["photo_9_2026-12-01_16-59-02.jpg"]}];
+
+    const STORAGE_KEY = "vivr_trainer_progress_v1";
+    const THEME_KEY = "vivr_trainer_theme";
+    const SHAPES = ["▲", "◆", "●", "■"];
+    const SRC_LABELS = {
+      photo: "позначено на фото",
+      metodychka: "методичка",
+      physics_knowledge: "курс ВІВР"
+    };
+
+    // State: progress[id] = "correct" | "wrong"
+    let progress = loadProgress();
+    let session = {
+      list: [],
+      index: 0,
+      correct: 0,
+      wrongIds: [],
+      answered: false,
+      currentOptions: []
+    };
+    let refFilter = "all";
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch {}
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showView(id) {
+      ["viewHome", "viewQuiz", "viewSummary", "viewReference"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function updateHomeStats() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+      let wrong = 0;
+      for (const q of QUESTIONS) {
+        if (progress[q.id] === "correct") correct++;
+        else if (progress[q.id] === "wrong") wrong++;
+      }
+      const done = correct + wrong;
+      const unseen = total - done;
+      const frequentCount = QUESTIONS.filter(q => (q.occurrences || 1) >= 2).length;
+
+      document.getElementById("statDone").textContent = `${done} / ${total}`;
+      document.getElementById("statCorrect").textContent = String(correct);
+      document.getElementById("statWrong").textContent = String(wrong);
+      document.getElementById("overallProgress").style.width = `${Math.round((done / total) * 100)}%`;
+
+      const btnUnseen = document.getElementById("btnAllUnseen");
+      if (done === 0) {
+        document.getElementById("allUnseenTitle").textContent = "Почати навчання (усі питання)";
+        document.getElementById("allUnseenSub").textContent = "Пройди всі 119 питань із поясненнями";
+        document.getElementById("badgeUnseen").textContent = String(total);
+      } else if (unseen > 0) {
+        document.getElementById("allUnseenTitle").textContent = "Продовжити непройдені";
+        document.getElementById("allUnseenSub").textContent = `Залишилось ${unseen} нових питань`;
+        document.getElementById("badgeUnseen").textContent = String(unseen);
+      } else {
+        document.getElementById("allUnseenTitle").textContent = "Усі питання пройдено!";
+        document.getElementById("allUnseenSub").textContent = "Натисни, щоб пройти все заново";
+        document.getElementById("badgeUnseen").textContent = "✓";
+      }
+
+      document.getElementById("badgeMistakes").textContent = String(wrong);
+      document.getElementById("btnMistakes").disabled = wrong === 0;
+      document.getElementById("badgeFrequent").textContent = String(frequentCount);
+    }
+
+    function startSession(list, forceShuffle = false) {
+      if (!list.length) return;
+      const shouldShuffle = forceShuffle || document.getElementById("optShuffleQuestions").checked;
+      session = {
+        list: shouldShuffle ? shuffle(list) : list.slice(),
+        index: 0,
+        correct: 0,
+        wrongIds: [],
+        answered: false,
+        currentOptions: []
+      };
+      showView("viewQuiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = session.list[session.index];
+      session.answered = false;
+
+      document.getElementById("quizCounter").textContent = `${session.index + 1} / ${session.list.length}`;
+      document.getElementById("quizProgress").style.width = `${Math.round((session.index / session.list.length) * 100)}%`;
+
+      const meta = document.getElementById("quizMeta");
+      meta.innerHTML = "";
+      const typePill = document.createElement("span");
+      typePill.className = "pill";
+      typePill.textContent = q.type === "true_false" ? "Так / Ні" : "Вибір відповіді";
+      meta.appendChild(typePill);
+
+      const idPill = document.createElement("span");
+      idPill.className = "pill";
+      idPill.textContent = `#${q.id}`;
+      meta.appendChild(idPill);
+
+      if ((q.occurrences || 1) >= 2) {
+        const hotPill = document.createElement("span");
+        hotPill.className = "pill hot";
+        hotPill.textContent = `Траплялось ${q.occurrences}×`;
+        meta.appendChild(hotPill);
+      }
+
+      document.getElementById("questionText").textContent = q.question;
+
+      // Prepare options (keep Так/Ні order fixed, optionally shuffle multiple_choice)
+      let opts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct_index }));
+      if (q.type === "multiple_choice" && document.getElementById("optShuffleAnswers").checked) {
+        opts = shuffle(opts);
+      }
+      session.currentOptions = opts;
+
+      const listEl = document.getElementById("optionsList");
+      listEl.innerHTML = "";
+      opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="opt-shape shape-${i % 4}">${SHAPES[i % 4]}</span>
+          <span class="opt-text"></span>
+          <span class="opt-mark"></span>
+        `;
+        btn.querySelector(".opt-text").textContent = opt.text;
+        btn.addEventListener("click", () => handleAnswer(i));
+        listEl.appendChild(btn);
+      });
+
+      document.getElementById("explanationBox").classList.add("hidden");
+      document.getElementById("nextBar").classList.add("hidden");
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (session.answered) return;
+      session.answered = true;
+
+      const q = session.list[session.index];
+      const opts = session.currentOptions;
+      const chosen = opts[chosenIdx];
+      const isRight = chosen.isCorrect;
+
+      if (isRight) {
+        session.correct++;
+        progress[q.id] = "correct";
+      } else {
+        session.wrongIds.push(q.id);
+        progress[q.id] = "wrong";
+      }
+      saveProgress();
+
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        const mark = btn.querySelector(".opt-mark");
+        if (opts[i].isCorrect) {
+          btn.classList.add("correct");
+          mark.textContent = "✓";
+          mark.style.color = "var(--green)";
+        } else if (i === chosenIdx) {
+          btn.classList.add("wrong");
+          mark.textContent = "✕";
+          mark.style.color = "var(--red)";
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      expBox.classList.remove("hidden", "is-correct", "is-wrong");
+      expBox.classList.add(isRight ? "is-correct" : "is-wrong");
+      document.getElementById("expStatus").textContent = isRight ? "✓ Правильно" : "✕ Неправильно";
+      const srcLabel = SRC_LABELS[q.answer_source] || q.answer_source;
+      const pageStr = q.page ? `, стор. ${q.page}` : "";
+      document.getElementById("expSource").textContent = `${srcLabel}${pageStr}`;
+      document.getElementById("expText").textContent = q.explanation || "";
+
+      const isLast = session.index === session.list.length - 1;
+      document.getElementById("btnNext").textContent = isLast ? "Завершити →" : "Далі →";
+      document.getElementById("nextBar").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (!session.answered) return;
+      if (session.index < session.list.length - 1) {
+        session.index++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      const total = session.list.length;
+      const pct = Math.round((session.correct / total) * 100);
+      document.getElementById("sumPercent").textContent = `${pct}%`;
+      document.getElementById("sumDetails").textContent = `Правильних відповідей: ${session.correct} із ${total}`;
+
+      const retryBtn = document.getElementById("btnRetrySessionMistakes");
+      if (session.wrongIds.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `Повторити помилки цієї сесії (${session.wrongIds.length})`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      showView("viewSummary");
+    }
+
+    function renderReference() {
+      const query = document.getElementById("refSearch").value.trim().toLowerCase();
+      const filtered = QUESTIONS.filter(q => {
+        if (refFilter === "wrong" && progress[q.id] !== "wrong") return false;
+        if (refFilter === "frequent" && (q.occurrences || 1) < 2) return false;
+        if (refFilter === "true_false" && q.type !== "true_false") return false;
+        if (refFilter === "multiple_choice" && q.type !== "multiple_choice") return false;
+        if (!query) return true;
+        return (
+          q.question.toLowerCase().includes(query) ||
+          q.correct_answer.toLowerCase().includes(query) ||
+          (q.explanation || "").toLowerCase().includes(query)
+        );
+      });
+
+      document.getElementById("refCount").textContent = `${filtered.length} з ${QUESTIONS.length}`;
+      const list = document.getElementById("refList");
+      list.innerHTML = "";
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Нічого не знайдено</div>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const q of filtered) {
+        const div = document.createElement("div");
+        div.className = "ref-item";
+        const srcLabel = SRC_LABELS[q.answer_source] || q.answer_source;
+        const pageStr = q.page ? `, стор. ${q.page}` : "";
+        const freqStr = (q.occurrences || 1) >= 2 ? ` • ${q.occurrences}×` : "";
+        div.innerHTML = `
+          <div class="ref-q"></div>
+          <div class="ref-ans"></div>
+          <div class="ref-exp"></div>
+        `;
+        div.querySelector(".ref-q").textContent = `${q.id}. ${q.question}`;
+        div.querySelector(".ref-ans").textContent = `✓ ${q.correct_answer}`;
+        div.querySelector(".ref-exp").textContent = `${q.explanation} (${srcLabel}${pageStr}${freqStr})`;
+        frag.appendChild(div);
+      }
+      list.appendChild(frag);
+    }
+
+    // Theme handling
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem(THEME_KEY, theme); } catch {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem(THEME_KEY); } catch { return null; }
+    })();
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    // Mode listeners
+    document.getElementById("btnAllUnseen").addEventListener("click", () => {
+      const unseen = QUESTIONS.filter(q => !progress[q.id]);
+      startSession(unseen.length ? unseen : QUESTIONS);
+    });
+
+    document.getElementById("btnAllOrder").addEventListener("click", () => {
+      startSession(QUESTIONS);
+    });
+
+    document.getElementById("btnRandom20").addEventListener("click", () => {
+      startSession(shuffle(QUESTIONS).slice(0, 20), true);
+    });
+
+    document.getElementById("btnMistakes").addEventListener("click", () => {
+      const wrongs = QUESTIONS.filter(q => progress[q.id] === "wrong");
+      startSession(wrongs, true);
+    });
+
+    document.getElementById("btnFrequent").addEventListener("click", () => {
+      const freq = QUESTIONS.filter(q => (q.occurrences || 1) >= 2).sort((a, b) => (b.occurrences || 1) - (a.occurrences || 1));
+      startSession(freq);
+    });
+
+    document.getElementById("btnReference").addEventListener("click", () => {
+      showView("viewReference");
+      renderReference();
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (confirm("Скинути весь збережений прогрес?")) {
+        progress = {};
+        saveProgress();
+        updateHomeStats();
+      }
+    });
+
+    document.getElementById("btnQuizBack").addEventListener("click", () => {
+      updateHomeStats();
+      showView("viewHome");
+    });
+
+    document.getElementById("btnNext").addEventListener("click", nextQuestion);
+
+    document.getElementById("btnRetrySessionMistakes").addEventListener("click", () => {
+      const set = new Set(session.wrongIds);
+      startSession(QUESTIONS.filter(q => set.has(q.id)), true);
+    });
+
+    document.getElementById("btnSummaryHome").addEventListener("click", () => {
+      updateHomeStats();
+      showView("viewHome");
+    });
+
+    document.getElementById("btnRefBack").addEventListener("click", () => {
+      updateHomeStats();
+      showView("viewHome");
+    });
+
+    document.getElementById("refSearch").addEventListener("input", renderReference);
+
+    document.getElementById("refFilters").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      refFilter = btn.dataset.filter;
+      document.querySelectorAll("#refFilters .chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderReference();
+    });
+
+    // Keyboard shortcuts for desktop convenience
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+      if (!session.answered) {
+        const num = parseInt(e.key, 10);
+        if (num >= 1 && num <= session.currentOptions.length) {
+          handleAnswer(num - 1);
+        }
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    updateHomeStats();
+  </script>
+</body>
+</html>
